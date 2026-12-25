@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2a0d12" />
+  <title>Xinyuan-Yi · 21岁生日快乐</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="assets/model-viewer.min.js"></script>
+</head>
+<body class="intro-active gated">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader-orbit"><span></span></div>
+    <p class="loader-title">正在点燃生日星球</p>
+    <p id="loaderText" class="loader-text">0%</p>
+  </div>
+
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-label="生日密码门">
+    <div class="gate-aura" aria-hidden="true"></div>
+    <div class="gate-box" id="gateBox">
+      <p class="gate-eyebrow">PRIVATE · 21ST</p>
+      <h2 class="gate-question">生日快樂</h2>
+      <p class="gate-sub">答对四位数，才能开启这份惊喜</p>
+
+      <div class="gate-digits" id="gateDigits" aria-live="polite">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="gate-pad" id="gatePad">
+        <button class="pad-key" type="button" data-key="1">1</button>
+        <button class="pad-key" type="button" data-key="2">2</button>
+        <button class="pad-key" type="button" data-key="3">3</button>
+        <button class="pad-key" type="button" data-key="4">4</button>
+        <button class="pad-key" type="button" data-key="5">5</button>
+        <button class="pad-key" type="button" data-key="6">6</button>
+        <button class="pad-key" type="button" data-key="7">7</button>
+        <button class="pad-key" type="button" data-key="8">8</button>
+        <button class="pad-key" type="button" data-key="9">9</button>
+        <button class="pad-key pad-util" type="button" data-key="del" aria-label="删除一位">⌫</button>
+        <button class="pad-key" type="button" data-key="0">0</button>
+        <button class="pad-key pad-util" type="button" data-key="ok" aria-label="确认">✓</button>
+      </div>
+
+      <p class="gate-error" id="gateError">答案不对，再想想</p>
+    </div>
+  </div>
+
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="生日贺卡">
+    <div class="intro-aura" aria-hidden="true"></div>
+    <div class="intro-flash" aria-hidden="true"></div>
+
+    <div class="intro-card" id="introCard">
+      <div class="card-inside" aria-hidden="true">
+        <img src="assets/card-open.jpg" alt="展开的生日贺卡" />
+      </div>
+      <div class="card-cover" aria-hidden="true">
+        <div class="cover-half cover-left"><img src="assets/card-cover.jpg" alt="" /></div>
+        <div class="cover-half cover-right"><img src="assets/card-cover.jpg" alt="" /></div>
+      </div>
+    </div>
+
+    <button id="openCard" class="wax-seal" type="button" aria-label="开启贺卡">
+      <span class="wax-ring"></span>
+      <span class="wax-text">开启贺卡</span>
+    </button>
+    <p class="intro-hint">点击封蜡印章，展开贺卡</p>
+    <p class="intro-auto" aria-hidden="true">贺卡将在片刻后自动收起</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main id="book" aria-label="生日翻页书">
+    <section class="page page-hero active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">HAPPY 21ST BIRTHDAY</p>
+          <h1>
+            <span class="name">Xinyuan-Yi</span>
+            <span class="birthday">生日快乐</span>
+          </h1>
+          <p class="hero-quote">愿如梁上燕，岁岁常相见！</p>
+
+          <div class="hero-actions">
+            <button id="wishBtn" class="btn btn-primary" type="button">点我许愿</button>
+          </div>
+
+          <div class="age-badge" aria-label="21岁">
+            <span class="age-num">21</span>
+            <span class="age-unit">岁</span>
+          </div>
+        </div>
+
+        <div class="cake-stage">
+          <div class="halo halo-1"></div>
+          <div class="halo halo-2"></div>
+          <div class="sparkles" aria-hidden="true">
+            <i style="--x:12%;--y:22%;--d:0s"></i>
+            <i style="--x:82%;--y:17%;--d:0.7s"></i>
+            <i style="--x:72%;--y:76%;--d:1.4s"></i>
+            <i style="--x:22%;--y:82%;--d:2.1s"></i>
+          </div>
+
+          <div class="pearls" aria-hidden="true">
+            <i style="--x:18%;--y:38%;--d:0s"></i>
+            <i style="--x:28%;--y:72%;--d:0.6s"></i>
+            <i style="--x:50%;--y:84%;--d:1.2s"></i>
+            <i style="--x:74%;--y:72%;--d:1.8s"></i>
+            <i style="--x:84%;--y:40%;--d:2.4s"></i>
+          </div>
+          <div class="ribbon" aria-hidden="true"><span>21</span></div>
+          <div class="cake-caption" aria-hidden="true">
+            <span>Happy</span>
+            <strong>Birthday</strong>
+          </div>
+
+          <model-viewer
+            id="cake"
+            src="assets/cake.glb"
+            poster="assets/cake-preview.png"
+            alt="为 Xinyuan-Yi 准备的生日蛋糕 3D 模型"
+            camera-controls
+            touch-action="none"
+            interaction-prompt="none"
+            reveal="auto"
+            loading="eager"
+            environment-image="neutral"
+            shadow-intensity="1.3"
+            shadow-softness="0.75"
+            exposure="1.08"
+            tone-mapping="neutral"
+            camera-orbit="35deg 72deg 105%"
+            field-of-view="30deg"
+            min-camera-orbit="-90deg 35deg 38%"
+            max-camera-orbit="90deg 88deg 240%"
+            min-field-of-view="16deg"
+            max-field-of-view="65deg"
+          ></model-viewer>
+
+          <button id="wishHotspot" class="wish-hotspot" type="button" aria-label="点击吹蜡烛许愿">
+            <span class="hotspot-dot"></span>
+            <span class="hotspot-label">吹蜡烛</span>
+          </button>
+
+          <div class="stage-controls">
+            <button id="resetView" class="mini-btn" type="button">复位视角</button>
+          </div>
+
+          <p class="stage-hint">左右拖拽欣赏 · 视角已锁定在正面</p>
+        </div>
+
+        <button class="page-cue" type="button" data-page="1">
+          <span>翻到下一页 · 有惊喜</span>
+          <i></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="page page-memories" id="memories">
+      <div class="section memories">
+        <div class="section-head">
+          <p class="eyebrow">MEMORY ORBIT</p>
+          <h2>主角登场！</h2>
+        </div>
+
+        <div class="orbit" aria-label="生日回忆卡片">
+          <div class="orbit-ring" aria-hidden="true"></div>
+
+          <article class="orbit-card photo-card">
+            <div class="card-inner">
+              <img src="assets/xinyuan.jpg" alt="Xinyuan-Yi 的头像插画" />
+              <div class="photo-caption">
+                <strong>主角登场</strong>
+                <span>今天你最大</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="orbit-card text-card card-a">
+            <div class="card-inner">
+              <span class="card-index">01</span>
+              <h3>21 岁</h3>
+              <p>新的一岁，继续热烈、自由、闪闪发光。</p>
+            </div>
+          </article>
+
+          <article class="orbit-card text-card card-b">
+            <div class="card-inner">
+              <span class="card-index">02</span>
+              <h3>岁岁相见</h3>
+              <p>愿如梁上燕，岁岁常相见。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page page-wish" id="wish">
+      <div class="section wish-section">
+        <div class="wish-card">
+          <div class="wish-glow"></div>
+          <p class="eyebrow">WISH MACHINE</p>
+          <h2>祝福抽签</h2>
+          <p id="randomWish" class="random-wish">愿如梁上燕，岁岁常相见</p>
+          <button class="btn btn-primary" type="button" data-draw>再抽一条</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page page-finale" id="finale">
+      <div class="section finale">
+        <div class="section-head">
+          <p class="eyebrow">KEEP THIS MOMENT</p>
+          <h2>把今天存下来</h2>
+        </div>
+
+        <div class="finale-card" id="birthdayCard">
+          <div class="finale-photo">
+            <img src="assets/xinyuan.jpg" alt="Xinyuan-Yi 的头像插画" />
+          </div>
+          <div class="finale-text">
+            <p class="card-date">2026 · 12 · 20</p>
+            <h3>Xinyuan-Yi</h3>
+            <p class="card-age">21 岁生日快乐</p>
+            <p class="card-quote">愿如梁上燕<br />岁岁常相见！</p>
+          </div>
+        </div>
+
+        <button id="saveCard" class="btn btn-gold" type="button">保存贺卡</button>
+      </div>
+    </section>
+
+    <nav class="page-nav" id="pageNav" aria-label="翻页导航">
+      <button id="prevPage" class="nav-arrow" type="button" aria-label="上一页" disabled>‹</button>
+      <div class="nav-dots" id="navDots">
+        <button class="dot active" type="button" data-page="0" aria-label="第1页 · 蛋糕登场"></button>
+        <button class="dot" type="button" data-page="1" aria-label="第2页 · 回忆轨道"></button>
+        <button class="dot" type="button" data-page="2" aria-label="第3页 · 祝福抽签"></button>
+        <button class="dot" type="button" data-page="3" aria-label="第4页 · 存下今天"></button>
+      </div>
+      <button id="nextPage" class="nav-arrow" type="button" aria-label="下一页">›</button>
+    </nav>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
